@@ -33,7 +33,7 @@
 <!-- ENGLISH -->
 <div id="en">
   <h1>VattenAI</h1>
-  <p class="subtitle">Privacy Policy — Last updated: November 12, 2026</p>
+  <p class="subtitle">Privacy Policy — Last updated: December 6, 2026</p>
   <div class="section">
 <h2>1. Controller and contact</h2>
 <p>Controller: <strong>Federico Ribaldi</strong>, individual, sole developer of VattenAI. Certified email (PEC): <strong>federico.ribaldi@pec.it</strong>.</p>
@@ -82,7 +82,7 @@
 <li><strong>Public:</strong> after approval the content (not your name/email) is public. The public cover image URL does not contain your account ID: the image sits in a folder with an opaque name computed with a secret key only we hold.</li>
 <li><strong>Private events:</strong> unlisted but visible to <strong>anyone with the link</strong>.</li>
 <li><strong>Organisers:</strong> a new organiser's name and city enter a list of organisers. The search shows only organisers of events that are already public and visible, but it is open to <strong>anyone using the app, even without an account</strong>. Don't enter a private person's name without the right to.</li>
-<li><strong>Geocoding:</strong> for public events collected from public sources that lack coordinates, our server sends the address/place, city and province to OpenStreetMap Nominatim. Events published by users — including private, pending, draft or deleted ones — are never sent.</li>
+<li><strong>Geocoding:</strong> for public events collected from public sources that lack coordinates, our server sends the address/place, city and province to a <strong>Nominatim instance run by the controller</strong> (a computer of the controller in Italy, §3.11) and, only if it does not answer or returns a place far from the city, to the public OpenStreetMap Nominatim service. Events published by users — including private, pending, draft or deleted ones — are never sent.</li>
 <li><strong>Deduplication:</strong> the deduplication process compares events collected from public sources with each other. It does not read, modify or send to third parties the events published by users, private ones included (§3.17).</li>
 <li><strong>Basis:</strong> (b) publishing; (f) moderation; (c) DSA notices.</li>
 <li><strong>Retention:</strong> user events deleted <strong>14 days after end date</strong> (7 if private); <strong>the end date has no maximum</strong> (only the start date is capped to one year ahead), so a far-future end date keeps the event published and stored until then. <strong>Drafts</strong> you have not modified for 180 days are deleted. If you delete an event, its content (description, place, address, notes, price, images, evidence, organiser link) is removed immediately and only a technical stub remains — a generic title ("Event no longer available"), dates, category and city — that <strong>anyone with the link can still see</strong> until final erasure at the end-date term above or when you delete your account. If an administrator removes an event, the reason is kept so you can contest it. <strong>Images</strong> are deleted with the event; images uploaded but never linked to an event are deleted after 30 days; if the storage does not answer, removal is retried the following nights. Organisers left with no events are deleted every night and when you delete your account.</li>
@@ -134,7 +134,7 @@
 <li><strong>Rain alerts:</strong> trip name, destination coordinates, date/recurrence, linked to the push token; daily Open-Meteo query with ~1 km rounded coordinates and no identifiers; Open-Meteo logs coordinates up to 90 days; deleted when switched off, after the trip date, or with token/account; <strong>recurring trips without end date never expire</strong>.</li>
 <li><strong>Event reminders:</strong> event ID, name, place, dates; deleted when the event starts.</li>
 <li><strong>Premium/admin lists:</strong> emails in clear in Redis (Upstash), <strong>no expiry</strong>; your email is removed from the Premium list when you delete your account. The test environment uses a separate Redis database.</li>
-<li><strong>Route quality (weather and road type):</strong> origin and destination coordinates, snapped to cells of about 500 m, are sent to <strong>OpenRouteService (HeiGIT, Germany)</strong>; the origin may be derived from your precise GPS position if enabled. Results are cached 7 days without identifiers, keyed by the same ~500 m cells.</li>
+<li><strong>Route quality (weather and road type):</strong> origin and destination coordinates, snapped to cells of about 500 m, are sent to <strong>OpenRouteService (HeiGIT, Germany)</strong>; <strong>from December 21, 2026</strong> they go first to the controller's own OpenRouteService instance (§3.11) and to HeiGIT only as a fallback. The origin may be derived from your precise GPS position if enabled. Results are cached 7 days without identifiers, keyed by the same ~500 m cells.</li>
 <li><strong>Basis:</strong> (b).</li>
 </ul>
 <h3>3.11 Location</h3>
@@ -143,7 +143,7 @@
 <li><strong>City near you:</strong> if location is granted, the app uses it <strong>on the phone</strong> to find the nearest city and show "near you" events. That city is not sent to the server as your home city (§3.9).</li>
 <li><strong>"Use my position":</strong> GPS <strong>rounded to 2 decimals (about 1 km)</strong> <strong>directly from your phone</strong> to <strong>OpenStreetMap Nominatim</strong> (UK), which finds the municipality and also gets your IP. <strong>We don't store them; Nominatim may log IP and request</strong>.</li>
 <li><strong>Address autocomplete:</strong> from the third character, the typed text and an area around the city go <strong>directly from your phone</strong> to <strong>Photon (komoot GmbH, Germany)</strong>, with your IP, even if you then do not save the event; no specific privacy notice from komoot. The app shows a note under the field and a button to type the address without suggestions, in which case nothing is sent.</li>
-<li><strong>Isochrone and map:</strong> the map uses your actual GPS position (the precise one, not just the city) as the starting point. Coordinates rounded to 4 decimals (~11 m) reach our server, which snaps them to a cell of about 500 m before sending them to <strong>OpenRouteService (HeiGIT)</strong>, which sees our server's IP; cached on your phone 7-30 days.</li>
+<li><strong>Isochrone and map:</strong> the map uses your actual GPS position (the precise one, not just the city) as the starting point. Coordinates rounded to 4 decimals (~11 m) reach our server, which snaps them to a cell of about 500 m before sending them to <strong>OpenRouteService (HeiGIT)</strong>, which sees our server's IP. <strong>From December 21, 2026</strong> the cell goes first to an <strong>OpenRouteService instance run by the controller</strong> on a computer of the controller in Italy, and to HeiGIT only if that instance does not answer or is busy. Our server reaches the controller's computer through <strong>Cloudflare Tunnel</strong> (Cloudflare, Inc., USA, §5.1): the connection is encrypted, but Cloudflare terminates it and can therefore see requests in transit. Access requires a secret token. The technical log on the computer (path, outcome, duration, our server's IP, for geocoding the address searched) contains no user coordinates and no tokens and is deleted after about 14 days. Neither instance sees your phone's IP. Cached on your phone 7-30 days.</li>
 <li><strong>Route quality:</strong> §3.10. <strong>Basis:</strong> (b), except §3.9 for the notification city.</li>
 </ul>
 <h3>3.12 Usage statistics (Firebase Analytics)</h3>
@@ -181,15 +181,19 @@
   <div class="section">
 <h2>5. Recipients</h2>
 <p>No selling, no advertising sharing.</p>
-<p><strong>5.1 Processors (Art. 28):</strong>
-| Provider | Service | Location | Contract status |
-|---|---|---|---|
-| Vercel Inc. | backend hosting, logs | USA (<code>iad1</code>) | DPA in terms (Pro plan in use) |
-| Supabase Inc. | database, storage | EU (Ireland, <code>eu-west-1</code>) | DPA in terms |
-| Upstash Inc. | limits, IP blocks, cache, Premium/admin emails | | DPA in terms |
-| Google (Firebase) | Auth, FCM, App Check | Auth US-only; others global | Firebase terms |
-| Google (Cloud Vision) | image check, poster OCR | global | Cloud DPA |
-| OpenRouter Inc. | AI routing | USA | DPA for commercial use |</p>
+<p><strong>5.1 Processors (Art. 28):</strong></p>
+<table>
+<thead><tr><th>Provider</th><th>Service</th><th>Location</th><th>Contract status</th></tr></thead>
+<tbody>
+<tr><td>Vercel Inc.</td><td>backend hosting, logs</td><td>USA (<code>iad1</code>)</td><td>DPA in terms (Pro plan in use)</td></tr>
+<tr><td>Supabase Inc.</td><td>database, storage</td><td>EU (Ireland, <code>eu-west-1</code>)</td><td>DPA in terms</td></tr>
+<tr><td>Upstash Inc.</td><td>limits, IP blocks, cache, Premium/admin emails</td><td></td><td>DPA in terms</td></tr>
+<tr><td>Google (Firebase)</td><td>Auth, FCM, App Check</td><td>Auth US-only; others global</td><td>Firebase terms</td></tr>
+<tr><td>Google (Cloud Vision)</td><td>image check, poster OCR</td><td>global</td><td>Cloud DPA</td></tr>
+<tr><td>OpenRouter Inc.</td><td>AI routing</td><td>USA</td><td>DPA for commercial use</td></tr>
+<tr><td>Cloudflare, Inc.</td><td>tunnel from our server to the controller's computer (geocoding; isochrones and route quality from December 21, 2026)</td><td>USA, global network</td><td>DPA incorporated in the self-serve terms</td></tr>
+</tbody>
+</table>
 <p><strong>5.2 AI model providers:</strong> Mistral AI (France) and Google (Vertex AI), paid models with no retention or training requested (§3.7, §3.8); xAI (if enabled); TypeSafe.</p>
 <p><strong>5.3 Independent controllers:</strong> Google (Analytics, Play Integrity, Maps), Apple, OSM Foundation, komoot, HeiGIT, Open-Meteo, Wikimedia, GitHub, image source sites, authorities when required.</p>
 <p><strong>5.4 Authorised persons:</strong> controller and admins (moderation queue incl. submitter name/email, reports).</p>
@@ -207,7 +211,7 @@
   </div>
   <div class="section">
 <h2>8. Transfers outside the EU</h2>
-<p><strong>Vercel</strong> (USA, all requests): DPF claimed; SCCs in its DPA (Pro plan in use). <strong>Google/Firebase</strong>: Auth US-only; DPF + SCCs. <strong>Upstash</strong>: DPF + SCCs. <strong>Supabase</strong>: data in Ireland; SCCs for Singapore entity and sub-processors. <strong>OpenRouter</strong>: USA, SCCs. <strong>Google (Vertex AI)</strong>: we request the EU endpoint, but the request passes through OpenRouter (USA). <strong>xAI</strong>: USA. <strong>Mistral AI</strong>: France (EU), via OpenRouter (USA). HeiGIT states non-EU transfers; OSMF in the UK (adequacy); Wikimedia and GitHub in the USA. DPF valid but under appeal (C-703/25 P). You may request the safeguards.</p>
+<p><strong>Vercel</strong> (USA, all requests): DPF claimed; SCCs in its DPA (Pro plan in use). <strong>Google/Firebase</strong>: Auth US-only; DPF + SCCs. <strong>Upstash</strong>: DPF + SCCs. <strong>Supabase</strong>: data in Ireland; SCCs for Singapore entity and sub-processors. <strong>OpenRouter</strong>: USA, SCCs. <strong>Google (Vertex AI)</strong>: we request the EU endpoint, but the request passes through OpenRouter (USA). <strong>xAI</strong>: USA. <strong>Mistral AI</strong>: France (EU), via OpenRouter (USA). <strong>Cloudflare</strong> (USA): DPF + SCCs in its DPA. HeiGIT states non-EU transfers; OSMF in the UK (adequacy); Wikimedia and GitHub in the USA. DPF valid but under appeal (C-703/25 P). You may request the safeguards.</p>
 
   </div>
   <div class="section">
@@ -231,7 +235,7 @@
   </div>
   <div class="section">
 <h2>11. Security</h2>
-<p>Encrypted connections, server-only database access with row-level security, token revocation checks, rate limits and spending caps. Breaches notified per Arts. 33-34.</p>
+<p>Encrypted connections, server-only database access with row-level security, token revocation checks, rate limits and spending caps. The controller's computer (§3.11) accepts requests only with a secret token, through the tunnel, with a firewall and key-only remote access; its disk is not encrypted and holds no user coordinates. Breaches notified per Arts. 33-34.</p>
 
   </div>
   <div class="section">
@@ -243,7 +247,7 @@
 <!-- ITALIANO -->
 <div id="it" class="hidden">
   <h1>VattenAI</h1>
-  <p class="subtitle">Informativa sulla privacy — Ultimo aggiornamento: 12 novembre 2026</p>
+  <p class="subtitle">Informativa sulla privacy — Ultimo aggiornamento: 6 dicembre 2026</p>
   <div class="section">
 <h2>1. Chi è il titolare e come contattarlo</h2>
 <p>Titolare del trattamento: <strong>Federico Ribaldi</strong>, persona fisica, sviluppatore individuale di VattenAI. Posta elettronica certificata (PEC): <strong>federico.ribaldi@pec.it</strong>.</p>
@@ -311,7 +315,7 @@
 </li>
 <li><strong>Eventi privati:</strong> non compaiono negli elenchi, ma <strong>chiunque abbia il link</strong> (un identificativo casuale) ne vede descrizione, luogo e indirizzo senza account.</li>
 <li><strong>Organizzatori:</strong> se indichi un organizzatore nuovo, il suo nome e la sua città finiscono in un elenco di organizzatori. La ricerca mostra solo gli organizzatori di eventi già pubblici e visibili, ma è aperta a <strong>chiunque usi l'app, anche senza account</strong>. Non inserire il nome di una persona privata se non hai il diritto di farlo.</li>
-<li><strong>Geocodifica:</strong> per gli eventi pubblici raccolti da fonti pubbliche che non hanno coordinate, il nostro server invia il testo dell'indirizzo o del luogo, la città e la provincia a OpenStreetMap Nominatim per ricavarle. Gli eventi pubblicati dagli utenti — compresi quelli privati, in attesa, bozze o eliminati — non vengono mai inviati.</li>
+<li><strong>Geocodifica:</strong> per gli eventi pubblici raccolti da fonti pubbliche che non hanno coordinate, il nostro server invia il testo dell'indirizzo o del luogo, la città e la provincia a un'<strong>istanza di Nominatim gestita dal titolare</strong> (un computer del titolare in Italia, §3.11) e, solo se questa non risponde o restituisce un luogo lontano dalla città, al servizio pubblico OpenStreetMap Nominatim, per ricavarle. Gli eventi pubblicati dagli utenti — compresi quelli privati, in attesa, bozze o eliminati — non vengono mai inviati.</li>
 <li><strong>Deduplica:</strong> il sistema di deduplica confronta tra loro gli eventi raccolti da fonti pubbliche. Non legge, non modifica e non invia a terzi gli eventi pubblicati dagli utenti, compresi quelli privati (§3.17).</li>
 <li><strong>Scopo e base:</strong> pubblicare il contenuto che hai chiesto di pubblicare (b); moderazione e tutela degli altri utenti (f); gestione delle segnalazioni previste dal Regolamento (UE) 2022/2065 "DSA" (c).</li>
 <li><strong>Conservazione:</strong><ul>
@@ -412,7 +416,7 @@
 </li>
 <li><strong>Promemoria degli eventi:</strong> identificativo, nome, luogo e date dell'evento, collegati al token di notifica. Vengono cancellati quando l'evento inizia.</li>
 <li><strong>Elenchi Premium e amministratori:</strong> le email degli utenti Premium e degli amministratori aggiuntivi sono conservate in chiaro nel database Redis (Upstash), <strong>senza scadenza</strong>; la tua email viene tolta dall'elenco Premium quando cancelli l'account. L'ambiente di test usa un database Redis separato.</li>
-<li><strong>Qualità del percorso (meteo e tipo di strada):</strong> le coordinate dell'origine e della destinazione, portate a celle di circa 500 m, vengono inviate a <strong>OpenRouteService (HeiGIT, Germania)</strong>. L'origine può derivare dalla tua posizione GPS precisa, se l'hai attivata. Il risultato viene conservato in cache per 7 giorni senza identificativi, con una chiave basata sulle stesse celle di circa 500 m.</li>
+<li><strong>Qualità del percorso (meteo e tipo di strada):</strong> le coordinate dell'origine e della destinazione, portate a celle di circa 500 m, vengono inviate a <strong>OpenRouteService (HeiGIT, Germania)</strong>. <strong>Dal 21 dicembre 2026</strong> vanno prima all'istanza OpenRouteService del titolare (§3.11) e a HeiGIT solo come ripiego. L'origine può derivare dalla tua posizione GPS precisa, se l'hai attivata. Il risultato viene conservato in cache per 7 giorni senza identificativi, con una chiave basata sulle stesse celle di circa 500 m.</li>
 <li><strong>Base:</strong> (b).</li>
 </ul>
 <h3>3.11 Posizione</h3>
@@ -421,7 +425,7 @@
 <li><strong>Città vicina a te:</strong> se hai concesso la posizione, l'app la usa <strong>sul telefono</strong> per trovare la città più vicina e mostrarti gli eventi "vicino a te". Questa città non viene inviata al server come città di casa (§3.9).</li>
 <li><strong>"Usa la mia posizione":</strong> le coordinate GPS, <strong>arrotondate a 2 decimali (circa 1 km)</strong>, partono <strong>direttamente dal tuo telefono</strong> verso <strong>OpenStreetMap Nominatim</strong> (OpenStreetMap Foundation, Regno Unito), che trova il comune e riceve anche il tuo IP. <strong>Noi non conserviamo queste coordinate; Nominatim può registrare IP e richiesta nei propri log</strong>, secondo la sua informativa.</li>
 <li><strong>Autocompletamento degli indirizzi:</strong> dal terzo carattere, il testo che digiti e un'area di riferimento intorno alla città partono <strong>direttamente dal telefono</strong> verso <strong>Photon (komoot GmbH, Germania)</strong>, che riceve anche il tuo IP, anche se poi non salvi l'evento. Komoot non pubblica un'informativa specifica per questo servizio. L'app mostra una nota sotto il campo e un pulsante per scrivere l'indirizzo senza suggerimenti: in quel caso non viene inviato nulla.</li>
-<li><strong>Raggio di percorrenza (isocrona) e mappa:</strong> la mappa usa la tua posizione GPS effettiva (quella precisa, non solo la città) come punto di partenza. Le coordinate, arrotondate a 4 decimali (circa 11 m), arrivano al nostro server, che le porta a una cella di circa 500 m prima di inoltrarle a <strong>OpenRouteService (HeiGIT gGmbH, Germania)</strong>, che vede l'IP del nostro server e non il tuo. Le coordinate precise sono un dato personale anche senza un nome; HeiGIT dichiara possibili trasferimenti fuori dall'UE. La risposta resta sul tuo telefono per 7-30 giorni.</li>
+<li><strong>Raggio di percorrenza (isocrona) e mappa:</strong> la mappa usa la tua posizione GPS effettiva (quella precisa, non solo la città) come punto di partenza. Le coordinate, arrotondate a 4 decimali (circa 11 m), arrivano al nostro server, che le porta a una cella di circa 500 m prima di inoltrarle a <strong>OpenRouteService (HeiGIT gGmbH, Germania)</strong>, che vede l'IP del nostro server e non il tuo. <strong>Dal 21 dicembre 2026</strong> la cella va prima a un'<strong>istanza OpenRouteService gestita dal titolare</strong>, su un computer del titolare in Italia, e a HeiGIT solo se questa non risponde o è satura. Il nostro server raggiunge il computer del titolare tramite <strong>Cloudflare Tunnel</strong> (Cloudflare, Inc., USA, §5.1): la connessione è cifrata, ma Cloudflare la termina e quindi può vedere le richieste in transito. L'accesso richiede un token segreto. Il registro tecnico sul computer (percorso, esito, durata, IP del nostro server, per la geocodifica il testo dell'indirizzo cercato) non contiene le coordinate degli utenti né i token ed è cancellato dopo circa 14 giorni. Nessuna delle due istanze vede l'IP del tuo telefono. Le coordinate precise sono un dato personale anche senza un nome; HeiGIT dichiara possibili trasferimenti fuori dall'UE. La risposta resta sul tuo telefono per 7-30 giorni.</li>
 <li><strong>Qualità del percorso (Premium):</strong> vedi §3.10.</li>
 <li><strong>Base:</strong> (b), salvo quanto detto al §3.9 per la città delle notifiche.</li>
 </ul>
@@ -560,6 +564,12 @@
 <td>USA</td>
 <td>DPA richiamato nei termini per l'uso commerciale</td>
 </tr>
+<tr>
+<td>Cloudflare, Inc.</td>
+<td>tunnel tra il nostro server e il computer del titolare (geocodifica; isocrone e qualità del percorso dal 21 dicembre 2026)</td>
+<td>USA, rete globale</td>
+<td>DPA incorporato nei termini self-serve</td>
+</tr>
 </tbody>
 </table>
 <h3>5.2 Fornitori di modelli di IA, raggiunti tramite OpenRouter o direttamente</h3>
@@ -606,6 +616,7 @@
 <li><strong>OpenRouter</strong> (USA): clausole contrattuali standard.</li>
 <li><strong>Google (Vertex AI)</strong>: richiediamo l'endpoint UE, ma la richiesta passa da OpenRouter (USA). <strong>xAI</strong> (USA).</li>
 <li><strong>Mistral AI</strong> (Francia, Unione europea): nessun trasferimento extra-UE dal nostro lato; OpenRouter (USA) fa da intermediario.</li>
+<li><strong>Cloudflare</strong> (USA): certificata DPF; clausole contrattuali standard nel suo DPA.</li>
 <li><strong>Altri:</strong> HeiGIT (OpenRouteService) dichiara trasferimenti fuori dall'UE. La OpenStreetMap Foundation opera dal Regno Unito, coperto da una decisione di adeguatezza. Wikimedia Foundation e GitHub si trovano negli USA.</li>
 </ul>
 <p>Il Data Privacy Framework è valido oggi, ma è impugnato davanti alla Corte di giustizia (causa C-703/25 P). Puoi chiedere una copia delle garanzie scrivendo al contatto del §1.</p>
@@ -686,7 +697,8 @@
 <li>connessioni cifrate;</li>
 <li>accesso al database solo dal server, con protezioni a livello di riga attive;</li>
 <li>verifica dei token di accesso con controllo della revoca;</li>
-<li>limiti di richieste e tetti di spesa.</li>
+<li>limiti di richieste e tetti di spesa;</li>
+<li>il computer del titolare (§3.11) accetta richieste solo con un token segreto e solo tramite il tunnel, con firewall e accesso remoto solo con chiave; il disco non è cifrato e non contiene coordinate degli utenti.</li>
 </ul>
 <p>Nessun sistema è perfettamente sicuro. Se una violazione dei dati comporta un rischio per te, ti informeremo come previsto dagli artt. 33-34 GDPR.</p>
 
